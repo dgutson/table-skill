@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/home/daniel/.claude/plugins/cache/plugin-finder-marketplace/plugin-finder/1.1.0/scripts/find-plugin.py table *)",
+      "Bash(/home/daniel/.claude/plugins/cache/plugin-finder-marketplace/plugin-finder/1.1.0/scripts/find-plugin.py rich *)",
+      "Bash(chmod +x scripts/bakeoff.py)",
+      "Bash(uv run *)",
+      "Bash(python3 -)",
+      "Bash(QT_QPA_PLATFORM=offscreen timeout 120 uv run --quiet --with PyQt6 python -c ' *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git -c 'user.name=Daniel Gutson' -c user.email=daniel.gutson@eclypsium.com commit -q -m ' *)",
+      "Bash(gh repo *)",
+      "Read(//home/daniel/.claude/plugins/cache/claude-plugins-official/skill-creator/unknown/skills/skill-creator/scripts/**)",
+      "Bash(python3 -c ' *)",
+      "Read(//home/daniel/.claude/plugins/cache/claude-plugins-official/skill-creator/unknown/skills/skill-creator/**)",
+      "Bash(python3 -m scripts.run_eval --help)",
+      "Bash(timeout 120 claude -p \"reply with exactly: PONG\")",
+      "Bash(env -u CLAUDECODE timeout 240 claude -p 'we'\\\\''re picking between redis, memcached and a plain in-process LRU for the session cache. put the tradeoffs side by side for me - latency, memory, ops burden, failure modes' --output-format stream-json --verbose --model claude-opus-5)",
+      "Bash(cd *)",
+      "Bash(git push *)"
+    ]
+  }
+}

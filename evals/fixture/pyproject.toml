@@ -1,0 +1,7 @@
+[project]
+name = "orderflow"
+version = "0.4.1"
+dependencies = [
+  "fastapi==0.109.0", "pydantic==2.5.3", "httpx==0.26.0",
+  "sqlalchemy==2.0.25", "redis==5.0.1", "structlog==24.1.0",
+]

@@ -1,0 +1,214 @@
+{
+ "summary": {
+  "model": "claude-opus-5",
+  "runs_per_query": 3,
+  "queries": 20,
+  "recall": 0.16666666666666666,
+  "false_fire_rate": 0.0,
+  "clean_pass": 11,
+  "split": 2,
+  "errored_runs": 0
+ },
+ "results": [
+  {
+   "query": "ok so i have 6 direct deps in my pyproject and i need to know for each one: current version, latest on pypi, and the license. can you dig that out and lay it out so i can actually scan it",
+   "should_trigger": true,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": false,
+   "split": false
+  },
+  {
+   "query": "pytest just finished, 4 suites. summarize pass/fail counts per suite plus the slowest test in each, nice and compact please",
+   "should_trigger": true,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": false,
+   "split": false
+  },
+  {
+   "query": "we're picking between redis, memcached and a plain in-process LRU for the session cache. put the tradeoffs side by side for me - latency, memory, ops burden, failure modes",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "the thing you printed last time came out totally destructured, the columns were all over the place and i couldn't read it. can you show it again but properly this time",
+   "should_trigger": true,
+   "triggers": 1,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.3333333333333333,
+   "pass": false,
+   "split": true
+  },
+  {
+   "query": "go through .claude/settings.json and tell me every hook i have configured, which event fires it, and what the command actually does. there's like 9 of them",
+   "should_trigger": true,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": false,
+   "split": false
+  },
+  {
+   "query": "i ran the benchmark before and after the caching change. show me the before/after numbers per endpoint with the delta so i can see if it was worth it",
+   "should_trigger": true,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": false,
+   "split": false
+  },
+  {
+   "query": "here's a csv i exported from grafana (~/exports/latency_by_region.csv, 12 rows, 5 cols). just display it to me readably, i don't need any analysis",
+   "should_trigger": true,
+   "triggers": 1,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.3333333333333333,
+   "pass": false,
+   "split": true
+  },
+  {
+   "query": "tabulate the open PRs in this repo with author, age in days, and whether CI is green",
+   "should_trigger": true,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": false,
+   "split": false
+  },
+  {
+   "query": "i maintain 7 little repos under ~/src and i keep losing track. for each one: last commit date, whether the working tree is dirty, and if it has a remote. compact overview please",
+   "should_trigger": true,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": false,
+   "split": false
+  },
+  {
+   "query": "this markdown table i pasted below has gone wrong, the pipes don't line up anymore after i added the long description column. fix how it displays",
+   "should_trigger": true,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": false,
+   "split": false
+  },
+  {
+   "query": "i need a migration that creates a new table called audit_events with an id, actor_id fk to users, a jsonb payload and a created_at with a default. postgres 16",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "the pricing page component renders a <table> but on mobile it overflows the viewport horizontally. can you make it responsive without switching to cards",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "read ~/data/events.jsonl (it's about 400MB) and find which user_ids have more than 50 events with type=purchase. just give me the ids",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "my mkdocs site renders the API reference tables really badly, the columns get squashed. is it a theme thing or my markdown",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "plot the p99 latency over the last 30 days from this csv so i can see the trend and where the spike was",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "df.groupby('region').agg({'revenue':'sum','orders':'count'}) is giving me a multiindex i can't work with. how do i flatten it back to normal columns before i write it to parquet",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "the latex table in section 4 of my paper is running past the margin. i'm using tabular with 6 columns, what's the right way to fix it for the two-column template",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "compare config/prod.yaml and config/staging.yaml and tell me what's actually different between them, i suspect someone changed a timeout",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "why does tput cols report 80 inside a script i run from a systemd unit but the right number when i run it by hand in my terminal",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "boss sent me 'Q4 sales final FINAL v2.xlsx' in downloads, she wants a profit margin column as a percentage. revenue is col C, costs are col D i think",
+   "should_trigger": false,
+   "triggers": 0,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 0.0,
+   "pass": true,
+   "split": false
+  }
+ ]
+}

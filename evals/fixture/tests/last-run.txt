@@ -1,0 +1,8 @@
+==== test session starts ====
+tests/test_parser.py ......................... [412 passed] 3.21s (slowest: test_parser.py::test_deep_nesting 0.84s)
+tests/test_network.py .....FFF................ [85 passed, 3 failed] 14.90s (slowest: test_network.py::test_retry_backoff 4.10s)
+tests/test_codec.py ..................        [96 passed] 1.05s (slowest: test_codec.py::test_roundtrip_large 0.31s)
+tests/test_auth.py ...........               [64 passed] 0.88s (slowest: test_auth.py::test_token_refresh 0.19s)
+FAILED tests/test_network.py::test_timeout_propagates - flaky timeout
+FAILED tests/test_network.py::test_pool_exhaustion - flaky timeout
+FAILED tests/test_network.py::test_dns_failover - flaky timeout

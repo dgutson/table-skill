@@ -1,0 +1,108 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/validate-command.sh"
+          }
+        ],
+        "_note": "blocks rm -rf outside the project"
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/check-license-header.py"
+          }
+        ],
+        "_note": "adds the license header if missing"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/run-formatter.sh"
+          }
+        ],
+        "_note": "runs ruff format on the edited file"
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/run-formatter.sh"
+          }
+        ],
+        "_note": "runs ruff format on the written file"
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/load-context.sh"
+          }
+        ],
+        "_note": "prints the current sprint goals"
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/scan-secrets.py"
+          }
+        ],
+        "_note": "warns if the prompt contains a token"
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/notify.sh"
+          }
+        ],
+        "_note": "desktop notification when the turn ends"
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/log-subagent.py"
+          }
+        ],
+        "_note": "appends duration to metrics.jsonl"
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/snapshot-context.sh"
+          }
+        ],
+        "_note": "saves the transcript before compaction"
+      }
+    ]
+  }
+}

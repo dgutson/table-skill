@@ -1,0 +1,115 @@
+{
+ "summary": {
+  "model": "claude-opus-5",
+  "fixture": "evals/fixture",
+  "runs_per_query": 3,
+  "queries": 10,
+  "recall": 1.0,
+  "false_fire_rate": null,
+  "clean_pass": 10,
+  "split": 0,
+  "errored_runs": 0
+ },
+ "results": [
+  {
+   "query": "look at my pyproject and for each direct dependency tell me the pinned version and what it's actually there for. 6 of them. i want to scan it quickly, not read prose",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "tests/last-run.txt has my latest pytest output. summarize per suite: passed, failed, wall time, and the slowest test. compact please",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "we're picking between redis, memcached and a plain in-process LRU for the session cache. put the tradeoffs side by side for me - latency, memory, ops burden, failure modes",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "this came out completely destructured last time, the columns wandered off and i couldn't read it. show it to me properly:\n\n| Endpoint | p95 before | p95 after | Notes |\n|---|---|---|---|\n| GET /orders | 412ms | 96ms | the index on customer_id did most of this, plus we stopped serializing the full address block |\n| POST /orders | 210ms | 198ms | barely moved, it's dominated by the payment provider round trip which we don't control |",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "go through .claude/settings.json and tell me every hook i have configured, which event fires it, what matcher it uses and what the command actually does. there's a bunch of them",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "bench/results.json has p95 before and after the caching change. show me per endpoint what it was, what it is now, and the delta so i can see if it was worth shipping",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "here's a csv i pulled out of grafana, just display it readably, no analysis needed:\n\nregion,requests,p50_ms,p99_ms,error_rate\nus-east-1,1284000,42,310,0.0021\neu-west-1,663000,51,402,0.0034\nap-southeast-2,208000,88,690,0.0071\nsa-east-1,94000,102,940,0.0112",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "tabulate these open PRs for me: #412 alice 3 days ci green, #418 bob 11 days ci failing, #421 carol 1 day ci green, #399 alice 27 days ci green but has conflicts",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "i keep losing track of my side projects. for each of these give me a one-glance overview - what it does and what state it's in: json-skill (query json with gron and jq, published and stable), pbt-migrate (port pytest suites to hypothesis, published, still rough), rot-metrics (measure context rot, local only, half finished), table-skill (render tables that fit the terminal, just published)",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  },
+  {
+   "query": "the pipes in this stopped lining up once i added the long column, fix how it displays:\n\n| Check | Status | Detail |\n|---|---|---|\n| width detection | pass | walks the process tree to an ancestor holding a pty and asks it with an ioctl, because the shell has no controlling terminal of its own |\n| wrapping | pass | folds on word boundaries |",
+   "should_trigger": true,
+   "triggers": 3,
+   "runs": 3,
+   "errors": 0,
+   "trigger_rate": 1.0,
+   "pass": true,
+   "split": false
+  }
+ ]
+}
