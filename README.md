@@ -43,7 +43,6 @@ Beyond that:
 - **Degrades honestly.** A table only works if every column can hold its longest word unbroken. Past that it transposes (few rows) or falls back to one labelled block per row, rather than shredding columns into three-character stumps.
 - **Links in cells.** Write `[label](url)` and the terminal shows `label` while the HTML page hyperlinks it. Only `http`/`https`/`file`/`mailto` become link targets; anything else stays literal text.
 - **Escapes to a browser on its own.** Past 10 rows or 5 columns — where no terminal does a table justice — it also writes a self-contained sortable page and prints a `file://` link on stderr. `--html` forces one for a smaller table, `--no-html` suppresses it.
-- **`scripts/table_qt.py`** is a read-only desktop viewer (PyQt6): click to sort, `ctrl +/-` to zoom.
 
 ## Install
 

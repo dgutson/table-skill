@@ -51,8 +51,7 @@ Past 10 rows or 5 columns — where no terminal does a table justice — the scr
 also writes a self-contained sortable page, printing `html: file://…` on stderr.
 Offer that link alongside the pasted table; it is output the user must see, by the
 rule above. `--html` forces a page for a smaller table, `--no-html` suppresses
-one, and `scripts/table_qt.py` is the same idea as a desktop window when a browser
-isn't wanted.
+one.
 
 Put a URL in a cell as `[label](url)`: the terminal shows `label`, the page makes
 it clickable. A bare URL works too, but it is one long unbreakable word — enough

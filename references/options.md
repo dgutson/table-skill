@@ -1,4 +1,4 @@
-# table.py / table_html.py / table_qt.py reference
+# table.py / table_html.py reference
 
 ## Contents
 
@@ -7,7 +7,6 @@
 - [table.py flags](#tablepy-flags)
 - [table_html.py — the link escape hatch](#table_htmlpy--the-link-escape-hatch)
 - [Links in cells](#links-in-cells)
-- [table_qt.py flags](#table_qtpy-flags)
 - [Width calibration](#width-calibration)
 
 ## Input formats
@@ -95,25 +94,6 @@ The pattern this exists for: paste the plain-text table so it stays in the
 scrollback, then offer the link for the reader who wants to sort it or who needs
 the columns a terminal cannot fit. A browser has no width ceiling, so this is the
 answer for tables that would otherwise fall back to `records`.
-
-## table_qt.py flags
-
-A read-only desktop window: click headers to sort, `ctrl +/-` to resize text,
-`ctrl+c` copies the selection as TSV, `esc` closes. Nothing is editable by
-design. Takes the same input formats.
-
-It does **not** linkify — a cell of `[label](url)` shows as written. That is a
-deliberate gap, not an oversight: the browser page is the one that hyperlinks.
-
-| Flag | Effect |
-| --- | --- |
-| `--title TEXT` | Window title and heading. |
-| `--font-size N` | Base point size; everything else scales off it (default 16). |
-| `--no-wrap` | Keep every row one line tall. |
-
-Needs a graphical session — useless over plain SSH, and the table vanishes when
-the window closes, so it leaves no record in the transcript. Launch it in the
-background; it blocks until closed.
 
 ## Links in cells
 
