@@ -44,9 +44,141 @@ FALLBACK_WIDTH = 80
 DEFAULT_MARGIN = 6
 MIN_WIDTH = 40
 
+# Past either of these a table reads badly in any terminal, so the HTML copy is
+# written without being asked for. Both count the *parsed* shape -- the numbers
+# the data actually has -- and not the orientation a terminal fallback settled
+# on, which would invert the test for exactly the wide, shallow tables that need
+# a browser most.
+EXTERNAL_ROWS = 10
+EXTERNAL_COLS = 5
+
 # A cell is numeric-looking if it is only digits, separators and currency/sign
 # decoration -- those columns read better right-aligned.
 NUMERIC_RE = re.compile(r"^[-+(]?[$€£]?\s*\d[\d,_ ]*(\.\d+)?\s*[%)]?$")
+
+
+# ---------------------------------------------------------------- links
+
+# Cells may carry links. plain() below reduces `[label](url)` to `label` for the
+# terminal; linkify() in table_html.py turns the same cell into an anchor. The
+# grammar and the scheme check live here, in the base module, because both
+# renderings need them and table_html.py already imports from this file --
+# defining them there instead would close an import cycle.
+LINK_SCHEMES = frozenset({"http", "https", "file", "mailto"})
+
+LINK_RE = re.compile(
+    r"""
+    (?P<md>                                  # [label](target "optional title")
+        \[ (?P<label> [^\[\]]* ) \]         # nested brackets stay literal text
+        \( \s*
+           (?: < (?P<angle> [^<>]* ) >
+             # A target may legitimately end in ')' -- .../wiki/Foo_(bar) -- so
+             # parens are balanced here rather than excluded. Spaces and quotes
+             # are excluded, which is what makes an attribute break-out
+             # unrepresentable rather than merely escaped later on.
+             | (?P<bare> [^\s<>()]+ (?: \( [^\s<>()]* \) [^\s<>()]* )* ) )
+           (?: \s+ (?P<title> "[^"]*" | '[^']*' | \( [^()]* \) ) )?
+        \s* \)
+    )
+  | (?P<auto> < (?P<autourl>                 # <https://example.com> autolink
+        (?i:https?|file)://[^\s<>]+ | (?i:mailto):[^\s<>]+ ) >
+    )
+  | (?P<url>                                 # a bare URL sitting in prose
+        \b (?: (?i:https?|file):// | (?i:mailto): ) [^\s<>"'`]+
+    )
+    """,
+    re.VERBOSE,
+)
+# The '+' on both bodies above is load-bearing where '*' would read more
+# naturally: '*' makes a bare "https://" a link to nothing, and "[label]()" a
+# link back to the page itself.
+
+# Punctuation that reads as the sentence's rather than the URL's.
+LINK_TRAILING = ".,;:!?'\"”’)]}>*_"
+
+# \s misses the C0 characters, and an attribute value is entity-decoded before
+# it is parsed as a URL, so "java\x01script:" has to be stripped before the
+# scheme is read.
+LINK_CTRL_RE = re.compile(r"[\x00-\x20\x7f]")
+
+
+def trim_url(url: str) -> tuple[str, str]:
+    """Split a URL from trailing punctuation that belongs to the prose."""
+    tail = ""
+    while url and url[-1] in LINK_TRAILING:
+        # Keep a ')' that closes a '(' from inside the URL. Written the
+        # intuitive way round -- count("(") > count(")") -- this silently
+        # truncates .../wiki/Foo_(bar).
+        if url[-1] == ")" and url.count(")") <= url.count("("):
+            break
+        tail = url[-1] + tail
+        url = url[:-1]
+    return url, tail
+
+
+def safe_href(raw: str) -> str | None:
+    """The only thing allowed to produce a link target; None means plain text.
+
+    Returns the string it validated rather than the one it was handed:
+    validating one spelling and emitting another is how allowlists get walked
+    past.
+    """
+    probe = LINK_CTRL_RE.sub("", raw)
+    scheme, sep, rest = probe.partition(":")
+    if not sep or any(c in scheme for c in "/?#"):
+        return None              # "//evil.com", "./rel", "a/b:c" -- not schemes
+    scheme = scheme.lower()
+    if scheme not in LINK_SCHEMES:
+        return None              # javascript:, data:, vbscript:, ...
+    if scheme == "mailto":
+        return probe if rest else None
+    if not rest.startswith("//"):
+        return None              # require the authority form
+    if scheme != "file" and rest[2:3] in ("", "/"):
+        return None              # "https://" with no host
+    return probe
+
+
+def link_parts(m: re.Match) -> tuple[str, str, str] | None:
+    """(href, text, trailing prose) for a LINK_RE match, or None if not a link.
+
+    Shared so the two renderings agree about what counts as a link: a span this
+    rejects stays literal in both.
+    """
+    if m.group("md") is not None:
+        raw = m.group("angle")
+        if raw is None:
+            raw = m.group("bare") or ""
+        href = safe_href(raw)
+        return (href, m.group("label"), "") if href else None
+    if m.group("auto") is not None:
+        href = safe_href(m.group("autourl"))
+        return (href, href, "") if href else None
+    url, tail = trim_url(m.group("url"))
+    href = safe_href(url)
+    return (href, href, tail) if href else None
+
+
+def plain(text: str) -> str:
+    """Reduce links to what a terminal can show: the label, or the bare URL.
+
+    A markdown link's target is dropped because the label is what the reader
+    wants and the URL is what wrecks the column width; the HTML page keeps
+    both. Anything safe_href rejects is left exactly as written.
+    """
+    out: list[str] = []
+    at = 0
+    for m in LINK_RE.finditer(text):
+        out.append(text[at:m.start()])
+        at = m.end()
+        parts = link_parts(m)
+        if parts is None:
+            out.append(m.group(0))
+            continue
+        href, label, tail = parts
+        out.append((label or href) + tail)
+    out.append(text[at:])
+    return "".join(out)
 
 
 # ---------------------------------------------------------------- width
@@ -254,8 +386,12 @@ def fits(headers, rows, width, box_style, cap) -> bool:
 
 def render_table(headers, rows, width, box_style, title, aligns,
                  row_lines=True) -> str:
+    # markup=False because rich reads square brackets as style tags: a cell of
+    # "[x](https://e.com)" renders as "(https://e.com)", the label silently
+    # gone, and so does anything else shaped like a tag. Cells are data here,
+    # never markup.
     console = Console(width=width, no_color=True, highlight=False,
-                      force_terminal=False, file=io.StringIO())
+                      force_terminal=False, file=io.StringIO(), markup=False)
     table = Table(box=box_style, title=title, title_justify="left",
                   show_lines=row_lines)
     for i, header in enumerate(headers):
@@ -287,6 +423,19 @@ def render_records(headers, rows, width, title) -> str:
                 out.append(f"{' ' * label}   {cont}")
         out.append("")
     return "\n".join(out)
+
+
+def wants_external(headers, rows, flag: bool | None) -> bool:
+    """Whether to write the HTML copy. `flag` is --html/--no-html; None = auto.
+
+    Counts the parsed shape, so it must be called before a layout fallback
+    reassigns headers/rows: a 2x6 table transposes to 6x3 and would stop
+    qualifying, which is backwards -- wide and shallow is the shape that needs
+    a browser most.
+    """
+    if flag is not None:
+        return flag
+    return len(rows) >= EXTERNAL_ROWS or len(headers) >= EXTERNAL_COLS
 
 
 def transpose(headers, rows) -> tuple[list[str], list[list[str]]]:
@@ -327,10 +476,12 @@ def main() -> int:
     p.add_argument("--max-word", type=int, default=14,
                    help="longest word a column is required to hold unbroken "
                         "when deciding whether a table fits (default: 14)")
-    p.add_argument("--html", action="store_true",
-                   help="also write a self-contained HTML copy and print a "
-                        "file:// link after the table; offer the link for "
-                        "tables a terminal cannot do justice to")
+    p.add_argument("--html", action=argparse.BooleanOptionalAction, default=None,
+                   help=f"write a self-contained HTML copy and print a file:// "
+                        f"link on stderr. Automatic at >= {EXTERNAL_ROWS} rows "
+                        f"or >= {EXTERNAL_COLS} columns, where no terminal does "
+                        f"the table justice; --html forces it for a smaller "
+                        f"table, --no-html suppresses it.")
     p.add_argument("--ruler", action="store_true",
                    help="print exact-width rulers to paste into a reply; the "
                         "widest one that does not fold is the usable width")
@@ -374,6 +525,17 @@ def main() -> int:
               "markdown table, TSV or CSV", file=sys.stderr)
         return 2
 
+    external = wants_external(headers, rows, args.html)
+    # Headings are reduced once and shared, because neither rendering links one:
+    # an anchor in a th would swallow the HTML page's sort click.
+    headers = [plain(h) for h in headers]
+    # Cells exist in two forms. The page keeps the URLs; the terminal gets the
+    # labels, and needs them before any width is measured from them -- a bare
+    # URL is one long unbreakable word, enough on its own to push a table into
+    # the records fallback.
+    src_headers, src_rows = list(headers), rows
+    rows = [[plain(c) for c in r] for r in rows]
+
     aligns: dict[int, str] = {i: "right" for i in numeric_columns(headers, rows)}
     for item in filter(None, (s.strip() for s in args.align.split(","))):
         key, _, value = item.partition("=")
@@ -401,18 +563,39 @@ def main() -> int:
             else:
                 layout = "records"
                 alt = "transpose"
-            print(f"table.py: {len(headers)} columns will not fit {width} "
-                  f"columns without breaking words; using {layout} layout "
-                  f"(--layout {alt} is the other option)", file=sys.stderr)
+            note = (f"table.py: {len(headers)} columns will not fit {width} "
+                    f"columns without breaking words; using {layout} layout "
+                    f"(--layout {alt} is the other option)")
+            if external:
+                # Otherwise this reads as advice to add --html, which is already
+                # on, and the agent re-runs for nothing.
+                note += "; the html link below has the table in full"
+            print(note, file=sys.stderr)
 
     def emit(text: str) -> int:
         sys.stdout.write(text if text.endswith("\n") else text + "\n")
-        if args.html:
-            from table_html import build_html, default_path
-            path = default_path(headers, rows, title)
+        if not external:
+            return 0
+        # The import stays local: table_html imports from this module, so a
+        # top-level import here would close the cycle and fail.
+        from table_html import build_html, default_path
+        # src_* rather than the locals: those may have been transposed to fit a
+        # terminal, and a browser has no width ceiling to fit.
+        try:
+            path = default_path(src_headers, src_rows, title)
             with open(path, "w") as fh:
-                fh.write(build_html(headers, rows, title))
-            print(f"\nhtml: file://{os.path.abspath(path)}")
+                fh.write(build_html(src_headers, src_rows, title))
+        except OSError as exc:
+            # The table itself is already out. Failing to produce output that
+            # was asked for is an error; failing to produce output nobody asked
+            # for must not take down the run.
+            print(f"table.py: could not write the HTML copy: {exc}",
+                  file=sys.stderr)
+            return 2 if args.html else 0
+        # stderr, not stdout: stdout is pasted verbatim into a code fence, and a
+        # file:// link is not clickable in one. stdout is the table, stderr is
+        # advice -- the same split the layout note above already uses.
+        print(f"html: file://{os.path.abspath(path)}", file=sys.stderr)
         return 0
 
     if layout == "records":

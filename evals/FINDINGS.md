@@ -63,6 +63,7 @@ behaviour that matters, since that is how tables actually get requested.
 - **Recall here is a floor.** These are one-shot runs with no conversation history. In a real session the strongest signal — the user having just complained about a mangled table — exists only in context.
 - **Negatives were not re-run against the fixture.** A near-miss should be ignored regardless of context, but the 0/30 was measured on an empty directory.
 - **Only triggering was scored, not adherence.** The one hand-inspected run followed the workflow correctly (script invoked, box-drawn output, no markdown pipe table). That is a single observation, not a rate.
+- **There is now more adherence to miss.** The skill tells the agent to offer the `html:` link that tables past 10 rows or 5 columns print on stderr, and to write URLs in cells as `[label](url)`. Both are instructions this harness cannot see: it scores whether the skill fired, not what the agent did once it had. A link the script wrote and the agent never mentioned is invisible to every number in this file.
 
 ## Reproducing
 

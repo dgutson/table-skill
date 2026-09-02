@@ -19,7 +19,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from table import numeric_columns, parse_input  # noqa: E402
+from table import LINK_RE, link_parts, numeric_columns, parse_input  # noqa: E402
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -63,6 +63,13 @@ PAGE = """<!doctype html>
   tbody tr:nth-child(even) {{ background: var(--zebra); }}
   td.num {{ text-align: right; font-variant-numeric: tabular-nums;
             white-space: nowrap; font-family: ui-monospace, monospace; }}
+  /* Scoped to td because a heading is never linkified: thead th carries the
+     sort click handler, and an anchor inside it would swallow the click.
+     `anywhere` rather than `break-word` is the load-bearing part -- only
+     `anywhere` shrinks the min-content width the table layout algorithm uses,
+     so only it stops one long URL from dictating a column. */
+  td a {{ color: var(--accent); overflow-wrap: anywhere; }}
+  td a:hover {{ text-decoration-thickness: 2px; }}
 </style></head>
 <body>
 <h1>{heading}</h1>
@@ -75,7 +82,9 @@ heading to sort</p>
 </div>
 <script>
 // Sorting is the one thing a static page cannot express, and the reason to open
-// a big table here rather than read it in the terminal.
+// a big table here rather than read it in the terminal. Note that textContent
+// on a linkified cell is the link's label, not its URL -- so a linked cell sorts
+// by what the reader sees, which is why the URL is also in a title attribute.
 const table = document.querySelector('table');
 const tbody = table.tBodies[0];
 const numeric = new Set({numeric});
@@ -102,6 +111,43 @@ table.tHead.querySelectorAll('th').forEach((th, col) => {{
 """
 
 
+def linkify(text: str) -> str:
+    """Escape one cell, turning the links inside it into anchors.
+
+    The escaping happens here, segment by segment, rather than to the whole cell
+    up front: escaping first would turn the `&` of a query string into `&amp;`
+    before the URL could be recognised, and would leave the anchors this builds
+    showing as literal `&lt;a href=...`.
+    """
+    out: list[str] = []
+    at = 0
+    for m in LINK_RE.finditer(text):
+        out.append(html.escape(text[at:m.start()]))
+        at = m.end()
+        parts = link_parts(m)
+        if parts is None:
+            # Escaped whole, and deliberately not re-scanned. Re-scanning
+            # "[x](javascript:https://y)" would find the inner URL and produce a
+            # link labelled x pointing at https://y -- a label that lies about
+            # its target, which is worse than the raw text.
+            out.append(html.escape(m.group(0)))
+            continue
+        href, label, tail = parts
+        # safe_href validated the pre-escape string and this emits the
+        # post-escape one, which is sound because escaping only turns & < > " '
+        # into entities: it can never invent a ':' or alter a scheme. The escape
+        # is what stops entity smuggling -- an attribute value is entity-decoded
+        # before it is parsed as a URL, so an input "java&#9;script:" would
+        # decode to a tab and run, while escaped to "java&amp;#9;script:" it
+        # decodes back to inert literal characters.
+        safe = html.escape(href, quote=True)
+        out.append(f'<a href="{safe}" title="{safe}" target="_blank" '
+                   f'rel="noopener noreferrer">{html.escape(label or href)}</a>')
+        out.append(html.escape(tail))
+    out.append(html.escape(text[at:]))
+    return "".join(out)
+
+
 def build_html(headers, rows, title) -> str:
     numeric = numeric_columns(headers, rows)
     head = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
@@ -109,9 +155,13 @@ def build_html(headers, rows, title) -> str:
     for row in rows:
         cells = []
         for i in range(len(headers)):
-            value = html.escape(row[i] if i < len(row) else "")
-            cells.append(f'<td class="num">{value}</td>' if i in numeric
-                         else f"<td>{value}</td>")
+            value = row[i] if i < len(row) else ""
+            if i in numeric:
+                # A URL can never make a column numeric -- NUMERIC_RE would have
+                # to match it -- so skipping the scan here cannot hide a link.
+                cells.append(f'<td class="num">{html.escape(value)}</td>')
+            else:
+                cells.append(f"<td>{linkify(value)}</td>")
         body_rows.append("<tr>" + "".join(cells) + "</tr>")
     heading = title or "Table"
     return PAGE.format(

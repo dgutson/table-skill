@@ -47,12 +47,16 @@ true width, and the margin needs correcting by the difference.
 reliably to them, so a table left in a tool result is a table they never saw.
 Paste it into the reply, and never describe a table as "above" unless you did.
 
-For a table a terminal cannot do justice to — many columns, or one that fell back
-to `records` — add `--html`. It writes a self-contained sortable page and prints a
-`file://` link to offer alongside the pasted table: the cheap version stays in the
-scrollback, and one click gives a view with no width ceiling. `scripts/table_qt.py`
-is the same idea as a desktop window (sorting, `ctrl +/-` zoom) when a browser
+Past 10 rows or 5 columns — where no terminal does a table justice — the script
+also writes a self-contained sortable page, printing `html: file://…` on stderr.
+Offer that link alongside the pasted table; it is output the user must see, by the
+rule above. `--html` forces a page for a smaller table, `--no-html` suppresses
+one, and `scripts/table_qt.py` is the same idea as a desktop window when a browser
 isn't wanted.
+
+Put a URL in a cell as `[label](url)`: the terminal shows `label`, the page makes
+it clickable. A bare URL works too, but it is one long unbreakable word — enough
+on its own to force a fallback layout.
 
 ## Cost
 

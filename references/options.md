@@ -6,6 +6,7 @@
 - [When it cannot be a table](#when-it-cannot-be-a-table)
 - [table.py flags](#tablepy-flags)
 - [table_html.py — the link escape hatch](#table_htmlpy--the-link-escape-hatch)
+- [Links in cells](#links-in-cells)
 - [table_qt.py flags](#table_qtpy-flags)
 - [Width calibration](#width-calibration)
 
@@ -54,15 +55,34 @@ which is often enough to keep a real table.
 | `--margin N` | Columns held back from the detected width (default 6, measured). |
 | `--ruler` | Print exact-width test lines to paste into a reply, for recalibrating the margin. |
 | `--report-width` | Print the resolved width and how it was found, then exit. Use this to diagnose a width complaint. |
-| `--html` | Also write a self-contained HTML copy and print a `file://` link after the table. |
+| `--html` | Force the HTML copy for a table under the threshold. |
+| `--no-html` | Suppress it. Both spell one option, so `--html --no-html` is ordinary last-one-wins. |
 
 ## table_html.py — the link escape hatch
 
-`--html` on table.py, or `table_html.py` standalone, writes a self-contained page
-(sticky sortable headers, zebra rows, right-aligned numeric columns, light/dark by
-system preference, no network requests, nothing editable) and prints a `file://`
-link. The filename is a hash of the data, so re-rendering the same table reuses
-the file instead of littering, and the directory is pruned to the 20 newest.
+The page is written automatically at **≥ 10 rows or ≥ 5 columns** — the two
+numbers that predict a table won't read well in any terminal — so `--html` is only
+for forcing it onto a smaller one. Both thresholds count the shape that was
+*parsed*, not the orientation a fallback layout settled on; a 2×6 table transposes
+to 6×3, and counting that would deny a page to exactly the wide, shallow tables
+that need a browser most. For the same reason the page always uses the original
+orientation, even when the terminal got a `transpose`.
+
+It is a self-contained page (sticky sortable headers, zebra rows, right-aligned
+numeric columns, light/dark by system preference, no network requests, nothing
+editable). The filename is a hash of the data, so re-rendering the same table
+reuses the file instead of littering, and the directory is pruned to the 20
+newest.
+
+**The link goes to stderr, and the table to stdout.** stdout is pasted verbatim
+into a code fence, where a `file://` URL is not clickable — so stdout is the
+table, stderr is advice, the same split the layout note uses. `table_html.py`
+standalone still prints to stdout, where the link *is* the output.
+
+Writing the page can fail — a read-only `$HOME`, a full disk. When it was
+automatic that is a note on stderr and exit 0, because the table itself already
+succeeded and output nobody asked for must not fail a run. With an explicit
+`--html` it is an error and a non-zero exit.
 
 **Files go to `~/claude-tables/`, not `/tmp`, and this matters.** A snap-packaged
 browser (Firefox on Ubuntu is one) runs with a private `/tmp`, so a page written
@@ -82,6 +102,9 @@ A read-only desktop window: click headers to sort, `ctrl +/-` to resize text,
 `ctrl+c` copies the selection as TSV, `esc` closes. Nothing is editable by
 design. Takes the same input formats.
 
+It does **not** linkify — a cell of `[label](url)` shows as written. That is a
+deliberate gap, not an oversight: the browser page is the one that hyperlinks.
+
 | Flag | Effect |
 | --- | --- |
 | `--title TEXT` | Window title and heading. |
@@ -91,6 +114,30 @@ design. Takes the same input formats.
 Needs a graphical session — useless over plain SSH, and the table vanishes when
 the window closes, so it leaves no record in the transcript. Launch it in the
 background; it blocks until closed.
+
+## Links in cells
+
+Recognised in a cell: `[label](url)` (inline or whole-cell), `<https://…>`, and a
+bare `http://`, `https://`, `file://` or `mailto:` URL sitting in prose.
+
+- **Plain text** reduces `[label](url)` to `label`. The label is what the reader wants, and the URL is what wrecks the column width — a bare URL is one long unbreakable word, enough on its own to push a table into `records`. A bare URL is left visible, since dropping it would strand information the scrollback has no other route to.
+- **The HTML page** hyperlinks both, with the URL in a `title` so hover reveals it. That matters because the sort handler keys on the cell's text, which is now the label: a linked cell sorts by what the reader sees, and copy-paste yields the label rather than the URL.
+
+Only `http`, `https`, `file` and `mailto` ever become a link target. Everything
+else — `javascript:`, `data:`, a protocol-relative `//host` — stays literal text
+in *both* renderings, so the two never disagree about what is a link. A rejected
+span is never re-scanned either: `[x](javascript:https://y)` renders whole rather
+than becoming a link labelled `x` that points at `y`.
+
+Two limits worth knowing rather than working around: a label containing brackets
+(`[a [b] c](url)`) falls back to literal text, and `example.com` with no scheme is
+never a link — version strings, filenames like `config.py` and bare hostnames in a
+Notes column would all become false positives.
+
+Unrelated but in the same area: `rich` reads square brackets as style tags, so the
+plain-text renderer runs with `markup=False`. Without it a cell of
+`[x](https://e.com)` renders as `(https://e.com)` — label silently gone, no
+warning.
 
 ## Width calibration
 
