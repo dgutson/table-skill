@@ -1,0 +1,391 @@
+# rich 15.0.0 -- regenerate with REGEN_GOLDEN=1
+# A diff here is a rendering change. Read it before accepting it.
+
+=== width=135 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃ Identifier   ┃ Description                            ┃ Owner   ┃ Status ┃ Notes      ┃ Extra ┃ More ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━┩
+│ identifier-0 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+├──────────────┼────────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-1 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+├──────────────┼────────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-2 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+├──────────────┼────────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-3 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+├──────────────┼────────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-4 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+├──────────────┼────────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-5 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+├──────────────┼────────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-6 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+├──────────────┼────────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-7 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+└──────────────┴────────────────────────────────────────┴─────────┴────────┴────────────┴───────┴──────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--style simple_head exit=0 ===
+--- stdout
+                                                                                                        
+  Identifier     Description                              Owner     Status   Notes        Extra   More  
+ ────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  identifier-0   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+  identifier-1   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+  identifier-2   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+  identifier-3   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+  identifier-4   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+  identifier-5   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+  identifier-6   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+  identifier-7   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃ Identifier   ┃ Description                            ┃ Owner   ┃ Status ┃ Notes      ┃ Extra ┃ More ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━┩
+│ identifier-0 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+│ identifier-1 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+│ identifier-2 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+│ identifier-3 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+│ identifier-4 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+│ identifier-5 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+│ identifier-6 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+│ identifier-7 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+└──────────────┴────────────────────────────────────────┴─────────┴────────┴────────────┴───────┴──────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃ Identifier   ┃ Description                        ┃ Owner   ┃ Status ┃ Notes      ┃ Extra ┃ More ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━┩
+│ identifier-0 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+├──────────────┼────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-1 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+├──────────────┼────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-2 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+├──────────────┼────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-3 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+├──────────────┼────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-4 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+├──────────────┼────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-5 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+├──────────────┼────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-6 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+├──────────────┼────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-7 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+└──────────────┴────────────────────────────────────┴─────────┴────────┴────────────┴───────┴──────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=--style simple_head exit=0 ===
+--- stdout
+                                                                                                    
+  Identifier     Description                          Owner     Status   Notes        Extra   More  
+ ────────────────────────────────────────────────────────────────────────────────────────────────── 
+  identifier-0   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+  identifier-1   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+  identifier-2   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+  identifier-3   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+  identifier-4   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+  identifier-5   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+  identifier-6   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+  identifier-7   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃ Identifier   ┃ Description                        ┃ Owner   ┃ Status ┃ Notes      ┃ Extra ┃ More ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━┩
+│ identifier-0 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+│ identifier-1 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+│ identifier-2 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+│ identifier-3 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+│ identifier-4 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+│ identifier-5 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+│ identifier-6 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+│ identifier-7 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+└──────────────┴────────────────────────────────────┴─────────┴────────┴────────────┴───────┴──────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=default exit=0 ===
+--- stdout
+── 1 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-0
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 2 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-1
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 3 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-2
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 4 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-3
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 5 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-4
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 6 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-5
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 7 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-6
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 8 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-7
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+html: file://<PATH>
+--- stderr
+table.py: 7 columns will not fit 70 columns without breaking words; using records layout (--layout transpose is the other option); the html link below has the table in full
+
+=== width=70 flags=--style simple_head exit=0 ===
+--- stdout
+                                                                      
+  Identifie   Descript                                                
+  r           ion        Owner     Status   Notes       Extra   More  
+ ──────────────────────────────────────────────────────────────────── 
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-0         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-1         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-2         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-3         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-4         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-5         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-6         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-7         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=--no-row-lines exit=0 ===
+--- stdout
+── 1 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-0
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 2 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-1
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 3 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-2
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 4 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-3
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 5 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-4
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 6 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-5
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 7 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-6
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+── 8 ────────────────────────────────────────────────────────────────
+ Identifier : identifier-7
+Description : a fairly long description of the thing
+      Owner : someone
+     Status : green
+      Notes : notes here
+      Extra : extra
+       More : more
+
+html: file://<PATH>
+--- stderr
+table.py: 7 columns will not fit 70 columns without breaking words; using records layout (--layout transpose is the other option); the html link below has the table in full

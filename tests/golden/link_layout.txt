@@ -1,0 +1,157 @@
+# rich 15.0.0 -- regenerate with REGEN_GOLDEN=1
+# A diff here is a rendering change. Read it before accepting it.
+
+=== width=135 flags=default exit=0 ===
+--- stdout
+┏━━━━┳━━━━┳━━━━┳━━━━┳━━━━┳━━━━┓
+┃ C0 ┃ C1 ┃ C2 ┃ C3 ┃ C4 ┃ C5 ┃
+┡━━━━╇━━━━╇━━━━╇━━━━╇━━━━╇━━━━┩
+│ a  │ a  │ a  │ a  │ a  │ a  │
+├────┼────┼────┼────┼────┼────┤
+│ a  │ a  │ a  │ a  │ a  │ a  │
+└────┴────┴────┴────┴────┴────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--style simple_head exit=0 ===
+--- stdout
+                               
+  C0   C1   C2   C3   C4   C5  
+ ───────────────────────────── 
+  a    a    a    a    a    a   
+                               
+  a    a    a    a    a    a   
+                               
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━┳━━━━┳━━━━┳━━━━┳━━━━┳━━━━┓
+┃ C0 ┃ C1 ┃ C2 ┃ C3 ┃ C4 ┃ C5 ┃
+┡━━━━╇━━━━╇━━━━╇━━━━╇━━━━╇━━━━┩
+│ a  │ a  │ a  │ a  │ a  │ a  │
+│ a  │ a  │ a  │ a  │ a  │ a  │
+└────┴────┴────┴────┴────┴────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━┳━━━┓
+┃ Field ┃ 1 ┃ 2 ┃
+┡━━━━━━━╇━━━╇━━━┩
+│ C0    │ a │ a │
+├───────┼───┼───┤
+│ C1    │ a │ a │
+├───────┼───┼───┤
+│ C2    │ a │ a │
+├───────┼───┼───┤
+│ C3    │ a │ a │
+├───────┼───┼───┤
+│ C4    │ a │ a │
+├───────┼───┼───┤
+│ C5    │ a │ a │
+└───────┴───┴───┘
+
+html: file://<PATH>
+--- stderr
+table.py: 6 columns will not fit 100 columns without breaking words; using transpose layout (--layout records is the other option); the html link below has the table in full
+
+=== width=100 flags=--style simple_head exit=0 ===
+--- stdout
+                               
+  C0   C1   C2   C3   C4   C5  
+ ───────────────────────────── 
+  a    a    a    a    a    a   
+                               
+  a    a    a    a    a    a   
+                               
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━┳━━━┓
+┃ Field ┃ 1 ┃ 2 ┃
+┡━━━━━━━╇━━━╇━━━┩
+│ C0    │ a │ a │
+│ C1    │ a │ a │
+│ C2    │ a │ a │
+│ C3    │ a │ a │
+│ C4    │ a │ a │
+│ C5    │ a │ a │
+└───────┴───┴───┘
+
+html: file://<PATH>
+--- stderr
+table.py: 6 columns will not fit 100 columns without breaking words; using transpose layout (--layout records is the other option); the html link below has the table in full
+
+=== width=70 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━┳━━━┓
+┃ Field ┃ 1 ┃ 2 ┃
+┡━━━━━━━╇━━━╇━━━┩
+│ C0    │ a │ a │
+├───────┼───┼───┤
+│ C1    │ a │ a │
+├───────┼───┼───┤
+│ C2    │ a │ a │
+├───────┼───┼───┤
+│ C3    │ a │ a │
+├───────┼───┼───┤
+│ C4    │ a │ a │
+├───────┼───┼───┤
+│ C5    │ a │ a │
+└───────┴───┴───┘
+
+html: file://<PATH>
+--- stderr
+table.py: 6 columns will not fit 70 columns without breaking words; using transpose layout (--layout records is the other option); the html link below has the table in full
+
+=== width=70 flags=--style simple_head exit=0 ===
+--- stdout
+                 
+  Field   1   2  
+ ─────────────── 
+  C0      a   a  
+                 
+  C1      a   a  
+                 
+  C2      a   a  
+                 
+  C3      a   a  
+                 
+  C4      a   a  
+                 
+  C5      a   a  
+                 
+
+html: file://<PATH>
+--- stderr
+table.py: 6 columns will not fit 70 columns without breaking words; using transpose layout (--layout records is the other option); the html link below has the table in full
+
+=== width=70 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━┳━━━┓
+┃ Field ┃ 1 ┃ 2 ┃
+┡━━━━━━━╇━━━╇━━━┩
+│ C0    │ a │ a │
+│ C1    │ a │ a │
+│ C2    │ a │ a │
+│ C3    │ a │ a │
+│ C4    │ a │ a │
+│ C5    │ a │ a │
+└───────┴───┴───┘
+
+html: file://<PATH>
+--- stderr
+table.py: 6 columns will not fit 70 columns without breaking words; using transpose layout (--layout records is the other option); the html link below has the table in full

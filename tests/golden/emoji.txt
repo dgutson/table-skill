@@ -1,0 +1,137 @@
+# rich 15.0.0 -- regenerate with REGEN_GOLDEN=1
+# A diff here is a rendering change. Read it before accepting it.
+
+=== width=135 flags=default exit=0 ===
+--- stdout
+┏━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Item ┃ Status ┃ Note                 ┃
+┡━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━┩
+│ R-1  │ ❌     │ failing              │
+├──────┼────────┼──────────────────────┤
+│ R-2  │ ✅     │ passing              │
+├──────┼────────┼──────────────────────┤
+│ R-3  │ ⚠️     │ VS16, two codepoints │
+├──────┼────────┼──────────────────────┤
+│ R-4  │ x      │ ascii control        │
+└──────┴────────┴──────────────────────┘
+--- stderr
+
+
+=== width=135 flags=--style simple_head exit=0 ===
+--- stdout
+                                        
+  Item   Status   Note                  
+ ────────────────────────────────────── 
+  R-1    ❌       failing               
+                                        
+  R-2    ✅       passing               
+                                        
+  R-3    ⚠️       VS16, two codepoints  
+                                        
+  R-4    x        ascii control         
+                                        
+--- stderr
+
+
+=== width=135 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Item ┃ Status ┃ Note                 ┃
+┡━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━┩
+│ R-1  │ ❌     │ failing              │
+│ R-2  │ ✅     │ passing              │
+│ R-3  │ ⚠️     │ VS16, two codepoints │
+│ R-4  │ x      │ ascii control        │
+└──────┴────────┴──────────────────────┘
+--- stderr
+
+
+=== width=100 flags=default exit=0 ===
+--- stdout
+┏━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Item ┃ Status ┃ Note                 ┃
+┡━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━┩
+│ R-1  │ ❌     │ failing              │
+├──────┼────────┼──────────────────────┤
+│ R-2  │ ✅     │ passing              │
+├──────┼────────┼──────────────────────┤
+│ R-3  │ ⚠️     │ VS16, two codepoints │
+├──────┼────────┼──────────────────────┤
+│ R-4  │ x      │ ascii control        │
+└──────┴────────┴──────────────────────┘
+--- stderr
+
+
+=== width=100 flags=--style simple_head exit=0 ===
+--- stdout
+                                        
+  Item   Status   Note                  
+ ────────────────────────────────────── 
+  R-1    ❌       failing               
+                                        
+  R-2    ✅       passing               
+                                        
+  R-3    ⚠️       VS16, two codepoints  
+                                        
+  R-4    x        ascii control         
+                                        
+--- stderr
+
+
+=== width=100 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Item ┃ Status ┃ Note                 ┃
+┡━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━┩
+│ R-1  │ ❌     │ failing              │
+│ R-2  │ ✅     │ passing              │
+│ R-3  │ ⚠️     │ VS16, two codepoints │
+│ R-4  │ x      │ ascii control        │
+└──────┴────────┴──────────────────────┘
+--- stderr
+
+
+=== width=70 flags=default exit=0 ===
+--- stdout
+┏━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Item ┃ Status ┃ Note                 ┃
+┡━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━┩
+│ R-1  │ ❌     │ failing              │
+├──────┼────────┼──────────────────────┤
+│ R-2  │ ✅     │ passing              │
+├──────┼────────┼──────────────────────┤
+│ R-3  │ ⚠️     │ VS16, two codepoints │
+├──────┼────────┼──────────────────────┤
+│ R-4  │ x      │ ascii control        │
+└──────┴────────┴──────────────────────┘
+--- stderr
+
+
+=== width=70 flags=--style simple_head exit=0 ===
+--- stdout
+                                        
+  Item   Status   Note                  
+ ────────────────────────────────────── 
+  R-1    ❌       failing               
+                                        
+  R-2    ✅       passing               
+                                        
+  R-3    ⚠️       VS16, two codepoints  
+                                        
+  R-4    x        ascii control         
+                                        
+--- stderr
+
+
+=== width=70 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Item ┃ Status ┃ Note                 ┃
+┡━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━┩
+│ R-1  │ ❌     │ failing              │
+│ R-2  │ ✅     │ passing              │
+│ R-3  │ ⚠️     │ VS16, two codepoints │
+│ R-4  │ x      │ ascii control        │
+└──────┴────────┴──────────────────────┘
+--- stderr
+

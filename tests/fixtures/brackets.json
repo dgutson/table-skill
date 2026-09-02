@@ -1,0 +1,24 @@
+{
+ "columns": [
+  "Test",
+  "Status",
+  "Note"
+ ],
+ "rows": [
+  [
+   "parser",
+   "[FAILED]",
+   "two cases"
+  ],
+  [
+   "net",
+   "[ok]",
+   "fine"
+  ],
+  [
+   "io",
+   "[x]",
+   "rich used to eat this"
+  ]
+ ]
+}

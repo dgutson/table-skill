@@ -1,0 +1,159 @@
+# rich 15.0.0 -- regenerate with REGEN_GOLDEN=1
+# A diff here is a rendering change. Read it before accepting it.
+
+=== width=135 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃ Identifier   ┃ Description                            ┃ Owner   ┃ Status ┃ Notes      ┃ Extra ┃ More ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━┩
+│ identifier-0 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+├──────────────┼────────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-1 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+└──────────────┴────────────────────────────────────────┴─────────┴────────┴────────────┴───────┴──────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--style simple_head exit=0 ===
+--- stdout
+                                                                                                        
+  Identifier     Description                              Owner     Status   Notes        Extra   More  
+ ────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  identifier-0   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+  identifier-1   a fairly long description of the thing   someone   green    notes here   extra   more  
+                                                                                                        
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃ Identifier   ┃ Description                            ┃ Owner   ┃ Status ┃ Notes      ┃ Extra ┃ More ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━┩
+│ identifier-0 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+│ identifier-1 │ a fairly long description of the thing │ someone │ green  │ notes here │ extra │ more │
+└──────────────┴────────────────────────────────────────┴─────────┴────────┴────────────┴───────┴──────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃ Identifier   ┃ Description                        ┃ Owner   ┃ Status ┃ Notes      ┃ Extra ┃ More ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━┩
+│ identifier-0 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+├──────────────┼────────────────────────────────────┼─────────┼────────┼────────────┼───────┼──────┤
+│ identifier-1 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+└──────────────┴────────────────────────────────────┴─────────┴────────┴────────────┴───────┴──────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=--style simple_head exit=0 ===
+--- stdout
+                                                                                                    
+  Identifier     Description                          Owner     Status   Notes        Extra   More  
+ ────────────────────────────────────────────────────────────────────────────────────────────────── 
+  identifier-0   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+  identifier-1   a fairly long description of the     someone   green    notes here   extra   more  
+                 thing                                                                              
+                                                                                                    
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃ Identifier   ┃ Description                        ┃ Owner   ┃ Status ┃ Notes      ┃ Extra ┃ More ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━┩
+│ identifier-0 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+│ identifier-1 │ a fairly long description of the   │ someone │ green  │ notes here │ extra │ more │
+│              │ thing                              │         │        │            │       │      │
+└──────────────┴────────────────────────────────────┴─────────┴────────┴────────────┴───────┴──────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Field       ┃ 1                        ┃ 2                         ┃
+┡━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Identifier  │ identifier-0             │ identifier-1              │
+├─────────────┼──────────────────────────┼───────────────────────────┤
+│ Description │ a fairly long            │ a fairly long description │
+│             │ description of the thing │ of the thing              │
+├─────────────┼──────────────────────────┼───────────────────────────┤
+│ Owner       │ someone                  │ someone                   │
+├─────────────┼──────────────────────────┼───────────────────────────┤
+│ Status      │ green                    │ green                     │
+├─────────────┼──────────────────────────┼───────────────────────────┤
+│ Notes       │ notes here               │ notes here                │
+├─────────────┼──────────────────────────┼───────────────────────────┤
+│ Extra       │ extra                    │ extra                     │
+├─────────────┼──────────────────────────┼───────────────────────────┤
+│ More        │ more                     │ more                      │
+└─────────────┴──────────────────────────┴───────────────────────────┘
+
+html: file://<PATH>
+--- stderr
+table.py: 7 columns will not fit 70 columns without breaking words; using transpose layout (--layout records is the other option); the html link below has the table in full
+
+=== width=70 flags=--style simple_head exit=0 ===
+--- stdout
+                                                                      
+  Identifie   Descript                                                
+  r           ion        Owner     Status   Notes       Extra   More  
+ ──────────────────────────────────────────────────────────────────── 
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-0         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+  identifie   a fairly   someone   green    notes       extra   more  
+  r-1         long                          here                      
+              descript                                                
+              ion of                                                  
+              the                                                     
+              thing                                                   
+                                                                      
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Field       ┃ 1                        ┃ 2                         ┃
+┡━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Identifier  │ identifier-0             │ identifier-1              │
+│ Description │ a fairly long            │ a fairly long description │
+│             │ description of the thing │ of the thing              │
+│ Owner       │ someone                  │ someone                   │
+│ Status      │ green                    │ green                     │
+│ Notes       │ notes here               │ notes here                │
+│ Extra       │ extra                    │ extra                     │
+│ More        │ more                     │ more                      │
+└─────────────┴──────────────────────────┴───────────────────────────┘
+
+html: file://<PATH>
+--- stderr
+table.py: 7 columns will not fit 70 columns without breaking words; using transpose layout (--layout records is the other option); the html link below has the table in full

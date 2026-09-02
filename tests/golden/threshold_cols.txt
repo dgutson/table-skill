@@ -1,0 +1,125 @@
+# rich 15.0.0 -- regenerate with REGEN_GOLDEN=1
+# A diff here is a rendering change. Read it before accepting it.
+
+=== width=135 flags=default exit=0 ===
+--- stdout
+┏━━━┳━━━┳━━━┳━━━┳━━━━┓
+┃ A ┃ B ┃ C ┃ D ┃  E ┃
+┡━━━╇━━━╇━━━╇━━━╇━━━━┩
+│ 1 │ 2 │ 3 │ 4 │  5 │
+├───┼───┼───┼───┼────┤
+│ 6 │ 7 │ 8 │ 9 │ 10 │
+└───┴───┴───┴───┴────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--style simple_head exit=0 ===
+--- stdout
+                      
+  A   B   C   D    E  
+ ──────────────────── 
+  1   2   3   4    5  
+                      
+  6   7   8   9   10  
+                      
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━┳━━━┳━━━┳━━━┳━━━━┓
+┃ A ┃ B ┃ C ┃ D ┃  E ┃
+┡━━━╇━━━╇━━━╇━━━╇━━━━┩
+│ 1 │ 2 │ 3 │ 4 │  5 │
+│ 6 │ 7 │ 8 │ 9 │ 10 │
+└───┴───┴───┴───┴────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=default exit=0 ===
+--- stdout
+┏━━━┳━━━┳━━━┳━━━┳━━━━┓
+┃ A ┃ B ┃ C ┃ D ┃  E ┃
+┡━━━╇━━━╇━━━╇━━━╇━━━━┩
+│ 1 │ 2 │ 3 │ 4 │  5 │
+├───┼───┼───┼───┼────┤
+│ 6 │ 7 │ 8 │ 9 │ 10 │
+└───┴───┴───┴───┴────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=--style simple_head exit=0 ===
+--- stdout
+                      
+  A   B   C   D    E  
+ ──────────────────── 
+  1   2   3   4    5  
+                      
+  6   7   8   9   10  
+                      
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━┳━━━┳━━━┳━━━┳━━━━┓
+┃ A ┃ B ┃ C ┃ D ┃  E ┃
+┡━━━╇━━━╇━━━╇━━━╇━━━━┩
+│ 1 │ 2 │ 3 │ 4 │  5 │
+│ 6 │ 7 │ 8 │ 9 │ 10 │
+└───┴───┴───┴───┴────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=default exit=0 ===
+--- stdout
+┏━━━┳━━━┳━━━┳━━━┳━━━━┓
+┃ A ┃ B ┃ C ┃ D ┃  E ┃
+┡━━━╇━━━╇━━━╇━━━╇━━━━┩
+│ 1 │ 2 │ 3 │ 4 │  5 │
+├───┼───┼───┼───┼────┤
+│ 6 │ 7 │ 8 │ 9 │ 10 │
+└───┴───┴───┴───┴────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=--style simple_head exit=0 ===
+--- stdout
+                      
+  A   B   C   D    E  
+ ──────────────────── 
+  1   2   3   4    5  
+                      
+  6   7   8   9   10  
+                      
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━┳━━━┳━━━┳━━━┳━━━━┓
+┃ A ┃ B ┃ C ┃ D ┃  E ┃
+┡━━━╇━━━╇━━━╇━━━╇━━━━┩
+│ 1 │ 2 │ 3 │ 4 │  5 │
+│ 6 │ 7 │ 8 │ 9 │ 10 │
+└───┴───┴───┴───┴────┘
+
+html: file://<PATH>
+--- stderr
+

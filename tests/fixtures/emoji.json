@@ -1,0 +1,29 @@
+{
+ "columns": [
+  "Item",
+  "Status",
+  "Note"
+ ],
+ "rows": [
+  [
+   "R-1",
+   "\u274c",
+   "failing"
+  ],
+  [
+   "R-2",
+   "\u2705",
+   "passing"
+  ],
+  [
+   "R-3",
+   "\u26a0\ufe0f",
+   "VS16, two codepoints"
+  ],
+  [
+   "R-4",
+   "x",
+   "ascii control"
+  ]
+ ]
+}

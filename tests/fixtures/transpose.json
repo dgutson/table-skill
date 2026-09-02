@@ -1,0 +1,31 @@
+{
+ "columns": [
+  "Identifier",
+  "Description",
+  "Owner",
+  "Status",
+  "Notes",
+  "Extra",
+  "More"
+ ],
+ "rows": [
+  [
+   "identifier-0",
+   "a fairly long description of the thing",
+   "someone",
+   "green",
+   "notes here",
+   "extra",
+   "more"
+  ],
+  [
+   "identifier-1",
+   "a fairly long description of the thing",
+   "someone",
+   "green",
+   "notes here",
+   "extra",
+   "more"
+  ]
+ ]
+}

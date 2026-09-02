@@ -1,0 +1,35 @@
+{
+ "title": "Links",
+ "columns": [
+  "Kind",
+  "Cell",
+  "Note"
+ ],
+ "rows": [
+  [
+   "markdown",
+   "[docs](https://example.com/a/very/long/path)",
+   "renders as label"
+  ],
+  [
+   "bare",
+   "https://example.com/a?x=1&y=2",
+   "stays visible"
+  ],
+  [
+   "rejected",
+   "[x](javascript:alert(1))",
+   "stays literal"
+  ],
+  [
+   "wiki",
+   "https://en.wikipedia.org/wiki/Foo_(bar)",
+   "paren is part of it"
+  ],
+  [
+   "angle",
+   "<https://example.com/b>",
+   "brackets dropped"
+  ]
+ ]
+}

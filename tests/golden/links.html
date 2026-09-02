@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1c1e; --muted: #5c6370; --line: #d7dae0;
+    --head: #f2f4f7; --zebra: #fafbfc; --accent: #2f6fb0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1f22; --fg: #e6e6e6; --muted: #8a8f98; --line: #3a3d43;
+      --head: #2b2d31; --zebra: #24262a; --accent: #6aa8e0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 24px 48px; background: var(--bg); color: var(--fg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  h1 { font-size: 21px; margin: 0 0 4px; font-weight: 600; }
+  p.meta { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td {
+    text-align: left; vertical-align: top; padding: 10px 14px;
+    border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tbody tr:last-child td { border-bottom: none; }
+  thead th {
+    position: sticky; top: 0; background: var(--head); font-weight: 600;
+    cursor: pointer; user-select: none; white-space: nowrap;
+    border-bottom: 2px solid var(--line);
+  }
+  thead th:hover { color: var(--accent); }
+  thead th::after { content: " \2195"; color: var(--muted); font-size: 11px; }
+  thead th.asc::after { content: " \2191"; color: var(--accent); }
+  thead th.desc::after { content: " \2193"; color: var(--accent); }
+  tbody tr:nth-child(even) { background: var(--zebra); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums;
+            white-space: nowrap; font-family: ui-monospace, monospace; }
+  /* Scoped to td because a heading is never linkified: thead th carries the
+     sort click handler, and an anchor inside it would swallow the click.
+     `anywhere` rather than `break-word` is the load-bearing part -- only
+     `anywhere` shrinks the min-content width the table layout algorithm uses,
+     so only it stops one long URL from dictating a column. */
+  td a { color: var(--accent); overflow-wrap: anywhere; }
+  td a:hover { text-decoration-thickness: 2px; }
+</style></head>
+<body>
+<h1>Links</h1>
+<p class="meta">5 rows &middot; 3 columns &middot; click a column
+heading to sort</p>
+<div class="scroll">
+<table><thead><tr><th>Kind</th><th>Cell</th><th>Note</th></tr></thead><tbody>
+<tr><td>markdown</td><td><a href="https://example.com/a/very/long/path" title="https://example.com/a/very/long/path" target="_blank" rel="noopener noreferrer">docs</a></td><td>renders as label</td></tr>
+<tr><td>bare</td><td><a href="https://example.com/a?x=1&amp;y=2" title="https://example.com/a?x=1&amp;y=2" target="_blank" rel="noopener noreferrer">https://example.com/a?x=1&amp;y=2</a></td><td>stays visible</td></tr>
+<tr><td>rejected</td><td>[x](javascript:alert(1))</td><td>stays literal</td></tr>
+<tr><td>wiki</td><td><a href="https://en.wikipedia.org/wiki/Foo_(bar)" title="https://en.wikipedia.org/wiki/Foo_(bar)" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Foo_(bar)</a></td><td>paren is part of it</td></tr>
+<tr><td>angle</td><td><a href="https://example.com/b" title="https://example.com/b" target="_blank" rel="noopener noreferrer">https://example.com/b</a></td><td>brackets dropped</td></tr>
+</tbody></table>
+</div>
+<script>
+// Sorting is the one thing a static page cannot express, and the reason to open
+// a big table here rather than read it in the terminal. Note that textContent
+// on a linkified cell is the link's label, not its URL -- so a linked cell sorts
+// by what the reader sees, which is why the URL is also in a title attribute.
+const table = document.querySelector('table');
+const tbody = table.tBodies[0];
+const numeric = new Set([]);
+table.tHead.querySelectorAll('th').forEach((th, col) => {
+  th.addEventListener('click', () => {
+    const desc = th.classList.contains('asc');
+    table.tHead.querySelectorAll('th').forEach(o =>
+      o.classList.remove('asc', 'desc'));
+    th.classList.add(desc ? 'desc' : 'asc');
+    const key = tr => tr.children[col].textContent.trim();
+    const rows = [...tbody.rows].sort((a, b) => {
+      if (numeric.has(col)) {
+        const na = parseFloat(key(a).replace(/[^0-9.eE+-]/g, ''));
+        const nb = parseFloat(key(b).replace(/[^0-9.eE+-]/g, ''));
+        if (!isNaN(na) && !isNaN(nb)) return desc ? nb - na : na - nb;
+      }
+      return desc ? key(b).localeCompare(key(a)) : key(a).localeCompare(key(b));
+    });
+    rows.forEach(r => tbody.appendChild(r));
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,245 @@
+# rich 15.0.0 -- regenerate with REGEN_GOLDEN=1
+# A diff here is a rendering change. Read it before accepting it.
+
+=== width=135 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Item  ┃ What       ┃ Outcome   ┃
+┡━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ R-000 │ do thing 0 │ outcome 0 │
+├───────┼────────────┼───────────┤
+│ R-001 │ do thing 1 │ outcome 1 │
+├───────┼────────────┼───────────┤
+│ R-002 │ do thing 2 │ outcome 2 │
+├───────┼────────────┼───────────┤
+│ R-003 │ do thing 3 │ outcome 3 │
+├───────┼────────────┼───────────┤
+│ R-004 │ do thing 4 │ outcome 4 │
+├───────┼────────────┼───────────┤
+│ R-005 │ do thing 5 │ outcome 5 │
+├───────┼────────────┼───────────┤
+│ R-006 │ do thing 6 │ outcome 6 │
+├───────┼────────────┼───────────┤
+│ R-007 │ do thing 7 │ outcome 7 │
+├───────┼────────────┼───────────┤
+│ R-008 │ do thing 8 │ outcome 8 │
+├───────┼────────────┼───────────┤
+│ R-009 │ do thing 9 │ outcome 9 │
+└───────┴────────────┴───────────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--style simple_head exit=0 ===
+--- stdout
+                                  
+  Item    What         Outcome    
+ ──────────────────────────────── 
+  R-000   do thing 0   outcome 0  
+                                  
+  R-001   do thing 1   outcome 1  
+                                  
+  R-002   do thing 2   outcome 2  
+                                  
+  R-003   do thing 3   outcome 3  
+                                  
+  R-004   do thing 4   outcome 4  
+                                  
+  R-005   do thing 5   outcome 5  
+                                  
+  R-006   do thing 6   outcome 6  
+                                  
+  R-007   do thing 7   outcome 7  
+                                  
+  R-008   do thing 8   outcome 8  
+                                  
+  R-009   do thing 9   outcome 9  
+                                  
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=135 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Item  ┃ What       ┃ Outcome   ┃
+┡━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ R-000 │ do thing 0 │ outcome 0 │
+│ R-001 │ do thing 1 │ outcome 1 │
+│ R-002 │ do thing 2 │ outcome 2 │
+│ R-003 │ do thing 3 │ outcome 3 │
+│ R-004 │ do thing 4 │ outcome 4 │
+│ R-005 │ do thing 5 │ outcome 5 │
+│ R-006 │ do thing 6 │ outcome 6 │
+│ R-007 │ do thing 7 │ outcome 7 │
+│ R-008 │ do thing 8 │ outcome 8 │
+│ R-009 │ do thing 9 │ outcome 9 │
+└───────┴────────────┴───────────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Item  ┃ What       ┃ Outcome   ┃
+┡━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ R-000 │ do thing 0 │ outcome 0 │
+├───────┼────────────┼───────────┤
+│ R-001 │ do thing 1 │ outcome 1 │
+├───────┼────────────┼───────────┤
+│ R-002 │ do thing 2 │ outcome 2 │
+├───────┼────────────┼───────────┤
+│ R-003 │ do thing 3 │ outcome 3 │
+├───────┼────────────┼───────────┤
+│ R-004 │ do thing 4 │ outcome 4 │
+├───────┼────────────┼───────────┤
+│ R-005 │ do thing 5 │ outcome 5 │
+├───────┼────────────┼───────────┤
+│ R-006 │ do thing 6 │ outcome 6 │
+├───────┼────────────┼───────────┤
+│ R-007 │ do thing 7 │ outcome 7 │
+├───────┼────────────┼───────────┤
+│ R-008 │ do thing 8 │ outcome 8 │
+├───────┼────────────┼───────────┤
+│ R-009 │ do thing 9 │ outcome 9 │
+└───────┴────────────┴───────────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=--style simple_head exit=0 ===
+--- stdout
+                                  
+  Item    What         Outcome    
+ ──────────────────────────────── 
+  R-000   do thing 0   outcome 0  
+                                  
+  R-001   do thing 1   outcome 1  
+                                  
+  R-002   do thing 2   outcome 2  
+                                  
+  R-003   do thing 3   outcome 3  
+                                  
+  R-004   do thing 4   outcome 4  
+                                  
+  R-005   do thing 5   outcome 5  
+                                  
+  R-006   do thing 6   outcome 6  
+                                  
+  R-007   do thing 7   outcome 7  
+                                  
+  R-008   do thing 8   outcome 8  
+                                  
+  R-009   do thing 9   outcome 9  
+                                  
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=100 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Item  ┃ What       ┃ Outcome   ┃
+┡━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ R-000 │ do thing 0 │ outcome 0 │
+│ R-001 │ do thing 1 │ outcome 1 │
+│ R-002 │ do thing 2 │ outcome 2 │
+│ R-003 │ do thing 3 │ outcome 3 │
+│ R-004 │ do thing 4 │ outcome 4 │
+│ R-005 │ do thing 5 │ outcome 5 │
+│ R-006 │ do thing 6 │ outcome 6 │
+│ R-007 │ do thing 7 │ outcome 7 │
+│ R-008 │ do thing 8 │ outcome 8 │
+│ R-009 │ do thing 9 │ outcome 9 │
+└───────┴────────────┴───────────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Item  ┃ What       ┃ Outcome   ┃
+┡━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ R-000 │ do thing 0 │ outcome 0 │
+├───────┼────────────┼───────────┤
+│ R-001 │ do thing 1 │ outcome 1 │
+├───────┼────────────┼───────────┤
+│ R-002 │ do thing 2 │ outcome 2 │
+├───────┼────────────┼───────────┤
+│ R-003 │ do thing 3 │ outcome 3 │
+├───────┼────────────┼───────────┤
+│ R-004 │ do thing 4 │ outcome 4 │
+├───────┼────────────┼───────────┤
+│ R-005 │ do thing 5 │ outcome 5 │
+├───────┼────────────┼───────────┤
+│ R-006 │ do thing 6 │ outcome 6 │
+├───────┼────────────┼───────────┤
+│ R-007 │ do thing 7 │ outcome 7 │
+├───────┼────────────┼───────────┤
+│ R-008 │ do thing 8 │ outcome 8 │
+├───────┼────────────┼───────────┤
+│ R-009 │ do thing 9 │ outcome 9 │
+└───────┴────────────┴───────────┘
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=--style simple_head exit=0 ===
+--- stdout
+                                  
+  Item    What         Outcome    
+ ──────────────────────────────── 
+  R-000   do thing 0   outcome 0  
+                                  
+  R-001   do thing 1   outcome 1  
+                                  
+  R-002   do thing 2   outcome 2  
+                                  
+  R-003   do thing 3   outcome 3  
+                                  
+  R-004   do thing 4   outcome 4  
+                                  
+  R-005   do thing 5   outcome 5  
+                                  
+  R-006   do thing 6   outcome 6  
+                                  
+  R-007   do thing 7   outcome 7  
+                                  
+  R-008   do thing 8   outcome 8  
+                                  
+  R-009   do thing 9   outcome 9  
+                                  
+
+html: file://<PATH>
+--- stderr
+
+
+=== width=70 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Item  ┃ What       ┃ Outcome   ┃
+┡━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ R-000 │ do thing 0 │ outcome 0 │
+│ R-001 │ do thing 1 │ outcome 1 │
+│ R-002 │ do thing 2 │ outcome 2 │
+│ R-003 │ do thing 3 │ outcome 3 │
+│ R-004 │ do thing 4 │ outcome 4 │
+│ R-005 │ do thing 5 │ outcome 5 │
+│ R-006 │ do thing 6 │ outcome 6 │
+│ R-007 │ do thing 7 │ outcome 7 │
+│ R-008 │ do thing 8 │ outcome 8 │
+│ R-009 │ do thing 9 │ outcome 9 │
+└───────┴────────────┴───────────┘
+
+html: file://<PATH>
+--- stderr
+

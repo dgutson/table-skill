@@ -1,0 +1,122 @@
+# rich 15.0.0 -- regenerate with REGEN_GOLDEN=1
+# A diff here is a rendering change. Read it before accepting it.
+
+=== width=135 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Test   ┃ Status   ┃ Note                  ┃
+┡━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ parser │ [FAILED] │ two cases             │
+├────────┼──────────┼───────────────────────┤
+│ net    │ [ok]     │ fine                  │
+├────────┼──────────┼───────────────────────┤
+│ io     │ [x]      │ rich used to eat this │
+└────────┴──────────┴───────────────────────┘
+--- stderr
+
+
+=== width=135 flags=--style simple_head exit=0 ===
+--- stdout
+                                             
+  Test     Status     Note                   
+ ─────────────────────────────────────────── 
+  parser   [FAILED]   two cases              
+                                             
+  net      [ok]       fine                   
+                                             
+  io       [x]        rich used to eat this  
+                                             
+--- stderr
+
+
+=== width=135 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Test   ┃ Status   ┃ Note                  ┃
+┡━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ parser │ [FAILED] │ two cases             │
+│ net    │ [ok]     │ fine                  │
+│ io     │ [x]      │ rich used to eat this │
+└────────┴──────────┴───────────────────────┘
+--- stderr
+
+
+=== width=100 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Test   ┃ Status   ┃ Note                  ┃
+┡━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ parser │ [FAILED] │ two cases             │
+├────────┼──────────┼───────────────────────┤
+│ net    │ [ok]     │ fine                  │
+├────────┼──────────┼───────────────────────┤
+│ io     │ [x]      │ rich used to eat this │
+└────────┴──────────┴───────────────────────┘
+--- stderr
+
+
+=== width=100 flags=--style simple_head exit=0 ===
+--- stdout
+                                             
+  Test     Status     Note                   
+ ─────────────────────────────────────────── 
+  parser   [FAILED]   two cases              
+                                             
+  net      [ok]       fine                   
+                                             
+  io       [x]        rich used to eat this  
+                                             
+--- stderr
+
+
+=== width=100 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Test   ┃ Status   ┃ Note                  ┃
+┡━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ parser │ [FAILED] │ two cases             │
+│ net    │ [ok]     │ fine                  │
+│ io     │ [x]      │ rich used to eat this │
+└────────┴──────────┴───────────────────────┘
+--- stderr
+
+
+=== width=70 flags=default exit=0 ===
+--- stdout
+┏━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Test   ┃ Status   ┃ Note                  ┃
+┡━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ parser │ [FAILED] │ two cases             │
+├────────┼──────────┼───────────────────────┤
+│ net    │ [ok]     │ fine                  │
+├────────┼──────────┼───────────────────────┤
+│ io     │ [x]      │ rich used to eat this │
+└────────┴──────────┴───────────────────────┘
+--- stderr
+
+
+=== width=70 flags=--style simple_head exit=0 ===
+--- stdout
+                                             
+  Test     Status     Note                   
+ ─────────────────────────────────────────── 
+  parser   [FAILED]   two cases              
+                                             
+  net      [ok]       fine                   
+                                             
+  io       [x]        rich used to eat this  
+                                             
+--- stderr
+
+
+=== width=70 flags=--no-row-lines exit=0 ===
+--- stdout
+┏━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Test   ┃ Status   ┃ Note                  ┃
+┡━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ parser │ [FAILED] │ two cases             │
+│ net    │ [ok]     │ fine                  │
+│ io     │ [x]      │ rich used to eat this │
+└────────┴──────────┴───────────────────────┘
+--- stderr
+
