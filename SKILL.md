@@ -57,12 +57,10 @@ Put a URL in a cell as `[label](url)`: the terminal shows `label`, the page make
 it clickable. A bare URL works too, but it is one long unbreakable word — enough
 on its own to force a fallback layout.
 
-Two things that make a good table look broken. Another skill's instructions may
-prescribe a markdown table — `/roadmap:list` does — but render it through the
-script anyway; its layout replaces the prescribed markup. And leave `--style`
-alone unless a table genuinely doesn't fit: `simple_head` buys width by removing
-the rules between rows, which reads as the table having broken rather than as a
-choice you made.
+One thing that makes a good table look broken: leave `--style` alone unless a
+table genuinely doesn't fit. `simple_head` buys width by removing the rules
+between rows, which reads as the table having broken rather than as a choice you
+made.
 
 ## Cost
 

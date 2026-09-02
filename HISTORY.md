@@ -16,9 +16,18 @@
   up besides a large number of rows". The `html: file://` link had been moved to stderr,
   but `SKILL.md` has the caller paste stdout — so the link only reached the user when the
   agent happened to mention it. Back on stdout. Pinned by `test_html_link_is_on_stdout`.
-- **R-001 — precedence over another skill's table format.** `SKILL.md` now says that when
-  another skill prescribes markdown-table output, the render still goes through
-  `table.py` and its layout replaces the prescribed markup.
+- **R-001 — reverted, and the item was wrong.** `SKILL.md` briefly said that when another
+  skill prescribes markdown-table output, the render still goes through `table.py`. That
+  was the wrong place and the wrong shape: it made a generic tool name a specific caller
+  (`/roadmap:list`), it charged every conversation that loads this skill for a rule about
+  one other skill, and it asserted precedence over instructions this skill cannot see. It
+  also implied a mandatory dependency in the wrong direction — the roadmap skill has to
+  work without this one installed, and this one should improve its output when present,
+  not demand obedience. The conflict belongs removed at its source: a skill that emits
+  tables should specify the *content* of its table (columns, grouping, order) and leave
+  the rendering alone, at which point nothing conflicts and this skill triggers on its
+  own description as it already does. That fix lives in `~/src/roadmap-skill`, not here.
+  Recorded so the item is not re-attempted from this side.
 - **R-002 — the cost of `simple_head` is stated.** `SKILL.md` says not to reach for
   `--style` unless a table genuinely doesn't fit; `references/options.md` records that it
   removes the row separators as well as the vertical rules, and that applying it to a
