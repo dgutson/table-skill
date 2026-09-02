@@ -233,3 +233,66 @@ def test_render_table_does_not_eat_square_brackets():
                        80, __import__("rich").box.HEAVY_HEAD, None, {})
     assert "[x](https://e.com)" in out
     assert "[FAILED]" in out
+
+
+# ------------------------------------------------- regressions, both real
+
+def _run(tmp_path, data, *flags):
+    """Invoke table.py as a subprocess, the way a caller actually does."""
+    import json as _json
+    import subprocess
+    fixture = tmp_path / "t.json"
+    fixture.write_text(_json.dumps(data))
+    script = os.path.join(os.path.dirname(__file__), "..", "scripts", "table.py")
+    return subprocess.run([sys.executable, script, str(fixture), *flags],
+                          capture_output=True, text=True)
+
+
+def test_html_link_is_on_stdout(tmp_path):
+    """It was briefly moved to stderr, and the external table stopped appearing.
+
+    SKILL.md has the caller paste stdout, so a link on stderr only reaches the
+    user if the agent happens to mention it. stdout is the delivery guarantee.
+    """
+    r = _run(tmp_path, {"columns": ["A", "B"], "rows": [["a", "b"]]}, "--html")
+    assert "file://" in r.stdout
+    assert "file://" not in r.stderr
+
+
+def test_auto_threshold_link_is_also_on_stdout(tmp_path):
+    rows = [[f"a{i}", f"b{i}"] for i in range(EXTERNAL_ROWS)]
+    r = _run(tmp_path, {"columns": ["A", "B"], "rows": rows})
+    assert "file://" in r.stdout
+
+
+def test_no_link_below_threshold(tmp_path):
+    r = _run(tmp_path, {"columns": ["A", "B"], "rows": [["a", "b"]]})
+    assert "file://" not in r.stdout and "file://" not in r.stderr
+
+
+def test_layout_is_decided_on_the_parsed_text_not_the_labels(tmp_path):
+    """Sizing on shortened labels let a table squeeze into a width it can't use.
+
+    Six columns of long-URL links: measured as parsed the table cannot fit 100
+    columns and must turn on its side, but measured on the labels ("a", one
+    character) it appears to fit easily. Before the fix this rendered as six
+    columns shredded mid-word instead of a readable transpose.
+    """
+    cell = "[a](https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)"
+    data = {"columns": [f"C{i}" for i in range(6)],
+            "rows": [[cell] * 6, [cell] * 6]}
+    r = _run(tmp_path, data, "--width", "100")
+    assert "Field" in r.stdout, "expected the transpose layout, got:\n" + r.stdout
+    # And the labels are still what gets rendered, not the raw markdown.
+    assert "[a](" not in r.stdout
+
+
+def test_rules_survive_a_link_bearing_table(tmp_path):
+    """The reported symptom was 'inner borders gone'."""
+    data = {"columns": ["Item", "Where", "Note"],
+            "rows": [["R-001", "[docs](https://example.com/a)", "first"],
+                     ["R-002", "https://example.com/b", "second"],
+                     ["R-003", "plain text", "third"]]}
+    r = _run(tmp_path, data, "--width", "100")
+    assert r.stdout.count("├") == 2, r.stdout      # a rule between each row
+    assert "┡" in r.stdout                          # and under the header

@@ -48,14 +48,21 @@ reliably to them, so a table left in a tool result is a table they never saw.
 Paste it into the reply, and never describe a table as "above" unless you did.
 
 Past 10 rows or 5 columns — where no terminal does a table justice — the script
-also writes a self-contained sortable page, printing `html: file://…` on stderr.
-Offer that link alongside the pasted table; it is output the user must see, by the
-rule above. `--html` forces a page for a smaller table, `--no-html` suppresses
-one.
+also writes a self-contained sortable page and prints `html: file://…` after the
+table on stdout. Put that link on its own line *outside* the fence, so it stays
+clickable; it is output the user must see, by the rule above. `--html` forces a
+page for a smaller table, `--no-html` suppresses one.
 
 Put a URL in a cell as `[label](url)`: the terminal shows `label`, the page makes
 it clickable. A bare URL works too, but it is one long unbreakable word — enough
 on its own to force a fallback layout.
+
+Two things that make a good table look broken. Another skill's instructions may
+prescribe a markdown table — `/roadmap:list` does — but render it through the
+script anyway; its layout replaces the prescribed markup. And leave `--style`
+alone unless a table genuinely doesn't fit: `simple_head` buys width by removing
+the rules between rows, which reads as the table having broken rather than as a
+choice you made.
 
 ## Cost
 

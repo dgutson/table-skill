@@ -40,6 +40,13 @@ Before reaching for a fallback, consider whether `--style simple_head` solves it
 dropping the vertical rules returns roughly one column of width per table column,
 which is often enough to keep a real table.
 
+**But that is the trade, not a free win, and never a default.** `simple_head`
+removes the vertical rules *and* the separators between rows, so a reader whose
+eye was following a column loses the thing it was following. Applied to a table
+that already fit, it reads as the skill having regressed — that has actually
+happened here, and cost an investigation into a defect that did not exist. Reach
+for it only when the alternative is `records` or `transpose`.
+
 ## table.py flags
 
 | Flag | Effect |
@@ -73,10 +80,13 @@ editable). The filename is a hash of the data, so re-rendering the same table
 reuses the file instead of littering, and the directory is pruned to the 20
 newest.
 
-**The link goes to stderr, and the table to stdout.** stdout is pasted verbatim
-into a code fence, where a `file://` URL is not clickable — so stdout is the
-table, stderr is advice, the same split the layout note uses. `table_html.py`
-standalone still prints to stdout, where the link *is* the output.
+**The link goes to stdout, after the table.** It was briefly moved to stderr on
+the theory that a `file://` URL is not clickable inside a code fence. That was a
+bad trade: `SKILL.md` has the caller paste stdout, so on stderr the link reached
+the user only when the agent happened to mention it, and the external table
+stopped showing up at all. Guaranteed delivery beats tidiness — paste the table
+into the fence and put the link on its own line after it. Only the layout note
+and the write-failure note go to stderr.
 
 Writing the page can fail — a read-only `$HOME`, a full disk. When it was
 automatic that is a note on stderr and exit 0, because the table itself already
@@ -100,7 +110,8 @@ answer for tables that would otherwise fall back to `records`.
 Recognised in a cell: `[label](url)` (inline or whole-cell), `<https://…>`, and a
 bare `http://`, `https://`, `file://` or `mailto:` URL sitting in prose.
 
-- **Plain text** reduces `[label](url)` to `label`. The label is what the reader wants, and the URL is what wrecks the column width — a bare URL is one long unbreakable word, enough on its own to push a table into `records`. A bare URL is left visible, since dropping it would strand information the scrollback has no other route to.
+- **Plain text** reduces `[label](url)` to `label` — the label is what the reader wants, and it keeps a long URL from dominating the column. A bare URL is left visible, since dropping it would strand information the scrollback has no other route to.
+- **The layout is chosen from the text as parsed, not from the labels.** Sizing on the shortened labels let a borderline table squeeze into a width it could not really use: it stopped transposing and became a grid of columns shredded mid-word, which is worse than the fallback it skipped. So whether a cell holds a link never changes which layout you get. This cost a regression once; don't "simplify" it back.
 - **The HTML page** hyperlinks both, with the URL in a `title` so hover reveals it. That matters because the sort handler keys on the cell's text, which is now the label: a linked cell sorts by what the reader sees, and copy-paste yields the label rather than the URL.
 
 Only `http`, `https`, `file` and `mailto` ever become a link target. Everything

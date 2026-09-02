@@ -526,14 +526,14 @@ def main() -> int:
         return 2
 
     external = wants_external(headers, rows, args.html)
-    # Headings are reduced once and shared, because neither rendering links one:
-    # an anchor in a th would swallow the HTML page's sort click.
+    # Three forms of the same data, and which one each stage gets matters.
+    #   raw_*  exactly as parsed -- the HTML page needs the URLs, and the layout
+    #          decision needs the widths the caller actually handed over.
+    #   plain  labels only -- what the terminal renders.
+    # Headings are reduced for both renderings, because neither links one: an
+    # anchor in a th would swallow the HTML page's sort click.
+    raw_headers, raw_rows = headers, rows
     headers = [plain(h) for h in headers]
-    # Cells exist in two forms. The page keeps the URLs; the terminal gets the
-    # labels, and needs them before any width is measured from them -- a bare
-    # URL is one long unbreakable word, enough on its own to push a table into
-    # the records fallback.
-    src_headers, src_rows = list(headers), rows
     rows = [[plain(c) for c in r] for r in rows]
 
     aligns: dict[int, str] = {i: "right" for i in numeric_columns(headers, rows)}
@@ -550,12 +550,17 @@ def main() -> int:
     box_style = BOX_STYLES[args.style]
     layout = args.layout
     if layout == "auto":
-        if fits(headers, rows, width, box_style, args.max_word):
+        # Measured on raw_*, deliberately. Sizing on the shortened labels lets a
+        # borderline table squeeze into a width it cannot really use: it stops
+        # transposing and becomes a grid of columns shredded mid-word, which is
+        # worse than the fallback it skipped. The layout a caller gets must not
+        # change just because a cell happens to hold a link.
+        if fits(raw_headers, raw_rows, width, box_style, args.max_word):
             layout = "table"
         else:
             # A wide table with few rows still reads as a table once turned on
             # its side; past that, one block per row is the only honest layout.
-            t_headers, t_rows = transpose(headers, rows)
+            t_headers, t_rows = transpose(raw_headers, raw_rows)
             if len(rows) <= 4 and fits(t_headers, t_rows, width, box_style,
                                        args.max_word):
                 layout = "transpose"
@@ -579,12 +584,12 @@ def main() -> int:
         # The import stays local: table_html imports from this module, so a
         # top-level import here would close the cycle and fail.
         from table_html import build_html, default_path
-        # src_* rather than the locals: those may have been transposed to fit a
-        # terminal, and a browser has no width ceiling to fit.
+        # raw_rows, and the untransposed headers: the terminal may have been
+        # given a fallback layout, and a browser has no width ceiling to fit.
         try:
-            path = default_path(src_headers, src_rows, title)
+            path = default_path(headers, raw_rows, title)
             with open(path, "w") as fh:
-                fh.write(build_html(src_headers, src_rows, title))
+                fh.write(build_html(headers, raw_rows, title))
         except OSError as exc:
             # The table itself is already out. Failing to produce output that
             # was asked for is an error; failing to produce output nobody asked
@@ -592,10 +597,12 @@ def main() -> int:
             print(f"table.py: could not write the HTML copy: {exc}",
                   file=sys.stderr)
             return 2 if args.html else 0
-        # stderr, not stdout: stdout is pasted verbatim into a code fence, and a
-        # file:// link is not clickable in one. stdout is the table, stderr is
-        # advice -- the same split the layout note above already uses.
-        print(f"html: file://{os.path.abspath(path)}", file=sys.stderr)
+        # stdout, with the table. It was briefly moved to stderr on the theory
+        # that a file:// URL is not clickable inside a code fence -- but SKILL.md
+        # has the caller paste stdout, so moving it there meant the link only
+        # reached the user if the agent happened to mention it, and the external
+        # table stopped showing up at all. Guaranteed delivery beats tidiness.
+        print(f"\nhtml: file://{os.path.abspath(path)}")
         return 0
 
     if layout == "records":
